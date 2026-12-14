@@ -88,6 +88,12 @@ Cleaning was done on `Cleaned_Data`, so `Raw_Data` stays as evidence. The counts
 
 Result: 0 blank cells in every column except `Order_Date` and `Order_Month` (6 each).
 
+The duplicate-removal step reported **45 duplicate values found and removed, 800 unique values remain**:
+
+![Duplicate removal result: 45 duplicates removed, 800 unique rows remain](screenshots/remove_duplicate_ss.jpg)
+
+*Excel confirmation message after removing duplicates from `Cleaned_Data`.*
+
 ### Step 3: Summarise with PivotTables
 All pivots share one pivot cache built on the `CleanedData` table, so a single slicer can control all of them.
 
@@ -139,6 +145,18 @@ One set sits on the Pivots sheet and a second set (2 columns each) on the Dashbo
   This table is **not** connected to slicers. The mean is more than double the median because a few very large orders pull the average up.
 - **Ask AI Assistant** button (L58 area) that jumps to the chatbot sheet.
 
+**Dashboard: slicers, KPI cards, monthly sales trend and customer segment doughnut**
+
+![Dashboard top section with slicers, KPI cards, monthly sales trend and segment doughnut](screenshots/dashboard_1.png)
+
+**Dashboard: sales by region, profit by category, orders by payment method, top 10 products and sales map**
+
+![Dashboard middle section with region, category, payment method, top 10 products and map charts](screenshots/dashboard_2.png)
+
+**Dashboard: top 10 products, sales map, statistics table and the Ask AI Assistant button**
+
+![Dashboard bottom section with statistics table and Ask AI Assistant button](screenshots/dashboard_3.png)
+
 ### Step 7: Automation with VBA
 | Procedure | Module | What it does |
 |---|---|---|
@@ -151,6 +169,10 @@ One set sits on the Pivots sheet and a second set (2 columns each) on the Dashbo
 
 ### Step 8: AI chatbot (Gemini)
 `AskGemini` sends Google's Gemini API a **summary** of `Cleaned_Data` and the question typed in `AI_Chatbot!B6`. The summary has overall totals, order sales statistics, and breakdowns by region, category, segment, payment method, year, month, top 10 countries and top 10 products. The prompt tells Gemini to answer only from that data in plain text, in 150 words or fewer. The model name is set in `AI_Chatbot!B4` (currently `gemini-3.5-flash-lite`), and the key goes in `B3`. Every exchange is saved in `Chat_Log`.
+
+![AI Sales Assistant sheet answering "Who are the top 3 countries by sales?"](screenshots/gemini_ai_chatbot.png)
+
+*The AI_Chatbot sheet answering a sample question. The API key cell is hidden in this image; see the security note in section 8.*
 
 Questions to try: *Which region has the highest total sales? Which month had the highest sales? Compare 2024 and 2025. Which category has the lowest profit margin?*
 
@@ -206,7 +228,7 @@ Questions to try: *Which region has the highest total sales? Which month had the
 The Gemini API key is stored as plain text in `AI_Chatbot!B3`. Anyone who opens the file can read it and use your quota.
 
 - **Clear `B3` before you share, email or submit the workbook.**
-- If a key has ever been saved in a file you shared, delete it at aistudio.google.com/apikey and create a new one.
+- If a key has ever been saved in a file or screenshot you shared, delete it at aistudio.google.com/apikey and create a new one.
 - Each question sends a **summary of the sales data** to Google's servers. Use the chatbot only with practice or non-confidential data.
 
 ---
